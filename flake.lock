@@ -141,11 +141,11 @@
         "rev": "4d93fccb37b8f2f0b43d35a6d8bd440e2954b290",
         "revCount": 85,
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixboot-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixboot.git"
       },
       "original": {
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixboot-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixboot.git"
       }
     },
     "nixfs": {
@@ -162,11 +162,11 @@
         "rev": "d00e02d0025b2186fa2a5b2cc3886578fa33ddea",
         "revCount": 81,
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixfs-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixfs.git"
       },
       "original": {
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixfs-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixfs.git"
       }
     },
     "nixhost": {
@@ -184,11 +184,11 @@
         "rev": "38d450c1a993ca31358efff6677b93e9f8cdffab",
         "revCount": 34,
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixhost-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixhost.git"
       },
       "original": {
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixhost-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixhost.git"
       }
     },
     "nixpkgs": {
@@ -221,11 +221,11 @@
         "rev": "2f2b0d4970d27002b0c417b86a5d8418ef87f6e4",
         "revCount": 67,
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixscroll-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixscroll.git"
       },
       "original": {
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixscroll-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixscroll.git"
       }
     },
     "nixtest": {
@@ -241,11 +241,11 @@
         "rev": "2cef4a8f8680c9ebd83f84e38b84b3227610ad93",
         "revCount": 43,
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixtest-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixtest.git"
       },
       "original": {
         "type": "git",
-        "url": "https://git.corbet.ch/corbet-nix/nixtest-corbet-ch.git"
+        "url": "https://git.corbet.ch/corbet-nix/nixtest.git"
       }
     },
     "pre-commit-hooks-nix": {

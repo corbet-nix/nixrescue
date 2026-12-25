@@ -10,7 +10,7 @@
     # for it. A consumer of nixrescue.nixosModules.default never needs to follow this input
     # themselves; the module takes `pkgs` from whatever evaluation composes it and never
     # references nixfs directly.
-    nixfs.url = "git+https://git.corbet.ch/corbet-nix/nixfs-corbet-ch.git";
+    nixfs.url = "git+https://git.corbet.ch/corbet-nix/nixfs.git";
     nixfs.inputs.nixpkgs.follows = "nixpkgs";
 
     # Used by `checks` only, to build the second UKI the real UEFI-boot VM
@@ -22,7 +22,7 @@
     # boundary as nixfs above: a consumer of the runtime module never needs
     # this input. Building a release and reconciling it onto a host are
     # deliberately exposed as plain library functions instead.
-    nixboot.url = "git+https://git.corbet.ch/corbet-nix/nixboot-corbet-ch.git";
+    nixboot.url = "git+https://git.corbet.ch/corbet-nix/nixboot.git";
     nixboot.inputs.nixpkgs.follows = "nixpkgs";
 
     # `examples/rescue`'s graphical session. Measures small (see
@@ -32,8 +32,8 @@
     # `nixosModules.default` never needs this input either: `nixrescue.gui.package` is a bare
     # package pointer (see modules/nixrescue.nix), and this repo's own module names no compositor
     # -- only the EXAMPLE does, same as nixfs/nixboot above.
-    nixscroll.url = "git+https://git.corbet.ch/corbet-nix/nixscroll-corbet-ch.git";
-    nixscroll.inputs.nixhost.url = "git+https://git.corbet.ch/corbet-nix/nixhost-corbet-ch.git";
+    nixscroll.url = "git+https://git.corbet.ch/corbet-nix/nixscroll.git";
+    nixscroll.inputs.nixhost.url = "git+https://git.corbet.ch/corbet-nix/nixhost.git";
     nixscroll.inputs.cscroll.url = "git+https://git.corbet.ch/corbet-libre/cscroll.git?ref=main";
     nixscroll.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -46,7 +46,7 @@
     # One recipe taken as a dependency cannot drift from itself the way a hand-kept
     # copy did.
     nixtest = {
-      url = "git+https://git.corbet.ch/corbet-nix/nixtest-corbet-ch.git";
+      url = "git+https://git.corbet.ch/corbet-nix/nixtest.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -569,7 +569,7 @@ initrd and a neutral `osReleaseText` (`ID=nixrescue`). How the store is
 discovered at boot is not re-implemented here: the stage-1
 closure-discovery unit comes from the `netbootClosureModule` argument
 (nixboot's generic netboot closure module, being cut in
-`corbet-nix/nixboot-corbet-ch`), and generic UKI assembly there likewise
+`corbet-nix/nixboot`), and generic UKI assembly there likewise
 owns the custom-initrd `mkUki` shape. Both arguments are required with
 no default that reaches a private host: `null` fails at builder-call
 time naming the nixboot deployer to source them from. nixboot is not a

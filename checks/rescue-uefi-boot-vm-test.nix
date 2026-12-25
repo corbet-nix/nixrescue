@@ -91,7 +91,7 @@
 # physical target instead (docs/design.md, "Testing philosophy").
 #
 # The test disk assembly is performed by nixtest.lib.mkEfiDisk, lifted from
-# nixtest-corbet-ch and generalised there.
+# nixtest and generalised there.
 
 { pkgs, lib, nixpkgs, nixrescueModule, overlayStoreModule, mkUki, nixtestLib }:
 
