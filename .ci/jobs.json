@@ -2,22 +2,22 @@
   "schema": 1,
   "generator": "ccid render v1",
   "tool_revision": "",
-  "manifest_sha256": "20ea7d75692449ebe9cbe7b3741f03195e2f62e958c2704e7f915ed656c71e25",
+  "manifest_sha256": "646b633cda9807e439fcb5e8f5b9ec1ea76a4649932666cd581c57775f9bbe7c",
   "jobs": {
     "verify": {
       "job": "verify",
       "scheduler": "forgejo",
       "checks": [
         "native",
-        "list"
+        "list",
+        "on-demand",
+        "portable-paths"
       ],
       "workflow": "ci",
       "command": [
-        "bash",
-        ".ci/run-cached.sh"
+        "ccid:run-declared-checks"
       ],
       "runs_on": "linux",
-      "fold_portable_paths": "report",
       "archive_inputs": true
     }
   }
