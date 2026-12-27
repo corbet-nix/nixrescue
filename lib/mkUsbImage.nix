@@ -1,5 +1,5 @@
 # lib/mkUsbImage.nix
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # A bootable raw USB image of a nixrescue release: a GPT disk with a FAT ESP
 # holding systemd-boot as the removable-media default

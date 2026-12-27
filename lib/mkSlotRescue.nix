@@ -1,5 +1,5 @@
 # lib/mkSlotRescue.nix
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # The generic slot wrapper: `mkSlotRescue` composes the medium-agnostic
 # rescue system (`modules/rescue-system.nix`, exported as

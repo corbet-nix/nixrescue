@@ -1,5 +1,5 @@
 # lib/mkRescueIso.nix
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # A hybrid live ISO of the rescue system: nixpkgs' `iso-image.nix`
 # over the minimal installation profile, with the medium-agnostic

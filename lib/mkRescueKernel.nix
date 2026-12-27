@@ -1,5 +1,5 @@
 # lib/mkRescueKernel.nix
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # The rescue kernel/ZFS pairing, as a module: `mkRescueKernel` sets
 # `boot.kernelPackages` and `boot.zfs.package` from the consumer's

@@ -1,5 +1,5 @@
 # lib/vmGate.nix
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # The machine QEMU/KVM boot gate (B) for a written rescue slot or slot
 # image: it builds a throwaway GPT disk in the caller's work directory --

@@ -1,5 +1,5 @@
 # lib/mkRescueNetboot.nix
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # A netboot UKI of the rescue system: nixpkgs' netboot module builds
 # the squashfs store inside its netboot ramdisk

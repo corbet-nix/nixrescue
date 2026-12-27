@@ -1,5 +1,5 @@
 # modules/rescue-system.nix
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: MIT OR Apache-2.0
 #
 # THE RESCUE SYSTEM: everything that makes the rescue a rescue and knows nothing about the
 # medium it boots from. It is the medium-agnostic half of a rescue -- the slot release, the
