@@ -147,6 +147,7 @@ pkgs.testers.nixosTest {
   name = "nixrescue-reconciler-modes";
 
   nodes.machine = {
+    virtualisation.useEFIBoot = true;
     boot.kernelModules = [ "loop" ];
     environment.systemPackages = [
       pkgs.binutils
@@ -420,5 +421,23 @@ pkgs.testers.nixosTest {
           cmp ${previousSignedUki} /mnt/nixrescue-test-gate-esp/EFI/Linux/nixrescue-test-gate-prev.efi
           test ! -e /mnt/nixrescue-test-gate-esp/EFI/nixrescue/current
         """)
+
+    with subtest("refuse an ESP whose PARTUUID disagrees with LoaderDevicePartUUID or is unmounted"):
+        single_uuid = machine.succeed(
+            "lsblk -dnro PARTUUID /dev/disk/by-partlabel/nixrescue-test-single-esp"
+        ).strip()
+        payload = b"\x07\x00\x00\x00" + single_uuid.encode("utf-16-le") + b"\x00\x00"
+        escaped = "".join(f"\\x{b:02x}" for b in payload)
+        machine.succeed(
+            f"printf '{escaped}' > /sys/firmware/efi/efivars/LoaderDevicePartUUID-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
+        )
+        before = machine.succeed("sha256sum /mnt/nixrescue-test-esp/EFI/Linux/nixrescue-test.efi")
+        out = machine.fail("${lib.getExe reconciler} ${newRelease} 2>&1")
+        assert "firmware booted a different ESP" in out, out
+        assert machine.succeed("sha256sum /mnt/nixrescue-test-esp/EFI/Linux/nixrescue-test.efi") == before
+        machine.succeed("${lib.getExe singleReconciler} ${newRelease}")
+        machine.succeed("umount /mnt/nixrescue-test-single-esp")
+        out = machine.fail("${lib.getExe singleReconciler} ${newRelease} 2>&1")
+        assert "is not a mounted vfat ESP" in out, out
   '';
 }

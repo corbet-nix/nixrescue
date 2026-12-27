@@ -91,6 +91,9 @@
   # The slot-choice policy (which slot is written, when the pointer moves) against table fixtures.
   slot-choice = import ./slot-choice.nix { inherit pkgs lib; };
 
+  # The ESP mount and firmware-identity guard embedded into all three ESP writers.
+  esp-verify = import ./esp-verify.nix { inherit pkgs lib; };
+
   # Every generated self-test tool (record, arm, maintain, vm) builds and passes shellcheck.
   selftest-tools = import ./selftest-tools.nix { inherit pkgs mkReconciler; };
   # The arm tool against real EFI variables: a consumed self-test one-shot that left no new result

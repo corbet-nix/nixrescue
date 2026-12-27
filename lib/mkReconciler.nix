@@ -72,6 +72,9 @@ let
   # The slot-choice policy lives in its own file so the generated actuator and the table-driven
   # check run the exact same code (checks/slot-choice-test.sh).
   slotChoiceLib = builtins.readFile ./slot-choice.sh;
+  # The ESP mount and firmware-identity guard lives in its own file so all three ESP writers and
+  # checks/esp-verify-test.sh run the exact same code.
+  espVerifyLib = builtins.readFile ./esp-verify.sh;
 
   escape = lib.escapeShellArg;
   slotDevicesBash = lib.concatMapStringsSep " " escape slots;
@@ -119,6 +122,7 @@ let
       set -euo pipefail
 
       ${slotChoiceLib}
+      ${espVerifyLib}
 
       declared_release=${escape (toString release)}
       requested_release="''${1:-$declared_release}"
@@ -144,11 +148,7 @@ let
 
       esp=${escape espMountPoint}
       esp_dir="$esp/EFI/Linux"
-      [ -d "$esp" ] || { echo "nixrescue-reconcile-${name}: ESP mount is absent: $esp" >&2; exit 1; }
-      [ "$(findmnt -nro FSTYPE --target "$esp")" = vfat ] || {
-        echo "nixrescue-reconcile-${name}: $esp is not a mounted vfat ESP" >&2
-        exit 1
-      }
+      esp_verify "nixrescue-reconcile-${name}" "$esp"
       [ -r "$image" ] && [ -r "$unsigned_uki" ] \
         && [ -r "$image_sha256_file" ] && [ -r "$image_size_file" ] || {
         echo "nixrescue-reconcile-${name}: release bundle is incomplete: $declared_release" >&2
@@ -204,6 +204,7 @@ let
       # One writer at a time: the VM test records its result into the same state.
       exec 9>"$state_dir/lock"
       flock -w 300 9
+      esp_verify "nixrescue-reconcile-${name}" "$esp"
 
       state_get() {
         sed -n "s/^$1=//p" "$state_file" | head -n1
@@ -975,11 +976,13 @@ let
       state_dir=${escape stateDirLiteral}
       entry=${escape stEntryId}
       ${lib.optionalString selfTestEnabled ''
+      ${espVerifyLib}
       declared_release=${escape (toString release)}
       declared_digest="$(tr -d '\r\n' < "$declared_release/image-sha256")"
       current="$esp/EFI/Linux/${espFileName}"
       [ -r "$current" ] || exit 0
       [ -d "$esp/EFI/Linux" ] || exit 0
+      esp_verify "nixrescue-selftest-arm-${name}" "$esp"
       # The UKI command line is read through a file here; without the directory every read fails
       # and the tool would exit 0 without arming.
       mkdir -p "$state_dir"
@@ -1264,6 +1267,7 @@ let
     text = ''
       set -euo pipefail
       umask 077
+      ${espVerifyLib}
 
       esp=${escape espMountPoint}
       credential_name=${escape stWifiCredentialName}
@@ -1297,6 +1301,7 @@ let
         echo "nixrescue-wifi-seal-${name}: no self-test UKI is installed; nothing to seal"
         exit 0
       fi
+      esp_verify "nixrescue-wifi-seal-${name}" "$esp"
 
       credential="$esp$credential_dir/$credential_name.cred"
       signature="$esp$credential_dir/$credential_name.pcr-signature.json"
